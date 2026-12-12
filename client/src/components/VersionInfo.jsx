@@ -7,19 +7,8 @@ const VersionInfo = () => {
   const [cacheConfig, setCacheConfig] = useState(null);
 
   const getApiUrl = () => {
-    // Se estiver definido no ambiente (Docker/Produção)
-    if (import.meta.env.VITE_API_URL) {
-      return import.meta.env.VITE_API_URL;
-    }
-    
-    // Se estiver rodando no mesmo domínio (produção integrada)
-    if (window.location.port === '8080') {
-      return window.location.origin;
-    }
-    
-    // Desenvolvimento local - inferir porta 8080
-    return 'http://localhost:8080';
-  };
+    return import.meta.env.VITE_API_URL || window.location.origin;
+};
 
   const checkApiHealth = async () => {
     setApiStatus('checking');
